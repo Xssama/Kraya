@@ -1,6 +1,8 @@
 CREATE DATABASE kraya
 CHARACTER SET utf8mb4;
 
+USE  kraya;
+
 CREATE TABLE voitures (
     voiture_id INT PRIMARY KEY,
     immatriculation VARCHAR(9) NOT NULL UNIQUE,

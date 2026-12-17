@@ -20,7 +20,8 @@ VALUES ('OUAZZANI', 'Mehdi', '0634567803','mehdi.ouazzani@exemple.ma','Selouane'
 
 INSERT INTO voitures (immatriculation, marque, modele, annee, carburant, couleur, prix_jour_centimes, kilometrage)
 VALUES  ('48213-A-6', 'Dacia', 'Logan', 2021, 'diesel', 'blanc', 25000, 45200),
-('51877-B-6', 'Renault', 'Clio 5', 2022, 'essence', 'gris', 30000, 31800),
+('51877-B-6', 'Renault', 'C+
+lio 5', 2022, 'essence', 'gris', 30000, 31800),
 ('60342-A-6', 'Peugeot', '208',2023, 'essence', 'rouge', 35000, 18900),
 ('37129-D-6', 'Hyundai', 'Accent',2020, 'diesel', 'noir', 28000, 78400),
 ('55901-B-6', 'Dacia', 'Duster',2022, 'diesel', 'bleu', 45000, 40150),
@@ -264,12 +265,3 @@ VALUES
 (17, '2026-12-12', 100000, 'especes'), 
 (19, '2026-12-01', 200000, 'virement'),
 (12, '2026-11-30', 40000,  'especes'); 
-
--- ten asked queries:
--- 1) véhicules disponibles aujourd'hui ; 
-
--- 2) réservations d'un client avec modèle et immatriculation ;
--- 3) chiffre d'affaires par mois ;
--- 4) clients sans réservation avec LEFT JOIN ; 
--- 5) véhicules dont le prix_jour dépasse la moyenne.
-
