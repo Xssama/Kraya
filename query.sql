@@ -23,8 +23,8 @@ WHERE c.client_id = 1;
 
 -- 3) chiffre d'affaires par mois ;
 
-SELECT MONTH(date_paiement), YEAR(date_paiement), SUM(montant_centimes) AS "Chaiffre d'affaires" from paiements
-GROUP BY MONTH(date_paiement) AND YEAR(date_paiement);
+SELECT MONTH(date_paiement), SUM(montant_centimes) AS "Chaiffre d'affaires" from paiements
+GROUP BY MONTH(date_paiement);
 
 -- 4) clients sans réservation avec LEFT JOIN ; 
 
