@@ -4,7 +4,7 @@ CHARACTER SET utf8mb4;
 USE  kraya;
 
 CREATE TABLE voitures (
-    voiture_id INT PRIMARY KEY,
+    voiture_id INT PRIMARY KEY AUTO_INCREMENT,
     immatriculation VARCHAR(9) NOT NULL UNIQUE,
     marque VARCHAR(200) NOT NULL,
     modele VARCHAR(200) NOT NULL,
@@ -28,7 +28,7 @@ CREATE TABLE voitures (
 );
 
 CREATE TABLE clients (
-    client_id INT PRIMARY KEY,
+    client_id INT PRIMARY KEY AUTO_INCREMENT,
     nom VARCHAR(50) NOT NULL,
     prenom VARCHAR(50) NOT NULL,
     telephone VARCHAR(10) NOT NULL UNIQUE,
@@ -60,13 +60,10 @@ create TABLE entretiens (
     type VARCHAR(200) NOT NULL,
     date_prevue DATE NOT NULL,
     date_realisee DATE,
-    cout_centimes INT NOT NULL,
+    cout_centimes INT UNSIGNED NOT NULL,
     detail VARCHAR(500),
-    CONSTRAINT fk_entretien_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id)
+    CONSTRAINT fk_entretien_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id) ON DELETE CASCADE
 );
-
-ALTER TABLE entretiens
-MODIFY cout_centimes INT UNSIGNED NOT NULL;
 
 create table reservations (
     reservation_id INT PRIMARY KEY AUTO_INCREMENT,
@@ -79,8 +76,8 @@ create table reservations (
     caution_centimes INT UNSIGNED NOT NULL,
     statut VARCHAR(20) NOT NULL DEFAULT 'en_attente',
     note VARCHAR(500), 
-    CONSTRAINT fk_reservation_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id),
-    CONSTRAINT fk_reservation_client FOREIGN KEY (client_id) REFERENCES clients(client_id), 
+    CONSTRAINT fk_reservation_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id) ON DELETE CASCADE,
+    CONSTRAINT fk_reservation_client FOREIGN KEY (client_id) REFERENCES clients(client_id) ON DELETE CASCADE, 
     CONSTRAINT chk_reservation_statut
     CHECK (
         statut IN (
@@ -111,7 +108,7 @@ create table paiements (
     date_paiement DATE NOT NULL,
     montant_centimes INT UNSIGNED NOT NULL,
     mode VARCHAR(20) NOT NULL,
-    CONSTRAINT fk_paiement_reservation FOREIGN KEY (reservation_id) REFERENCES reservations(reservation_id),
+    CONSTRAINT fk_paiement_reservation FOREIGN KEY (reservation_id) REFERENCES reservations(reservation_id) ON DELETE CASCADE,
     CONSTRAINT chk_paiement_mode 
     CHECK (
         mode IN (
@@ -121,33 +118,3 @@ create table paiements (
         )
     )
 );
-
--- ADDING AUTO_INCEREMENT TO CLIENTS TABLE
-
-ALTER TABLE reservations
-DROP FOREIGN KEY fk_reservation_client;
-
-ALTER TABLE clients
-MODIFY client_id INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE reservations
-ADD CONSTRAINT fk_reservation_client FOREIGN KEY (client_id) REFERENCES clients(client_id);
-
-
--- ADDING  AUTO_INCEREMENT TO VOITURES TABLE
-
-ALTER TABLE reservations
-DROP FOREIGN KEY fk_reservation_voiture;
-
-ALTER TABLE entretiens
-DROP FOREIGN KEY fk_entretien_voiture;
-
-ALTER TABLE voitures
-MODIFY voiture_id INT NOT NULL AUTO_INCREMENT;
-
-ALTER TABLE reservations
-ADD CONSTRAINT fk_reservation_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id);
-
-
-ALTER TABLE entretiens
-ADD CONSTRAINT fk_entretien_voiture FOREIGN KEY (voiture_id) REFERENCES voitures(voiture_id);
